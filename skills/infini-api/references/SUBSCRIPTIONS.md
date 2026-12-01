@@ -19,7 +19,7 @@ Request:
   "expires_in": 3600,
   "success_url": "https://merchant.example/success",
   "failure_url": "https://merchant.example/failure",
-  "pay_methods": [1, 2],
+  "pay_methods": [1, 2, 3],
   "subscription": {
     "merchant_sub_id": "msub_001",
     "plan_name": "Monthly Plan",
@@ -40,7 +40,8 @@ Outer order fields:
 - `request_id`, `amount`, and `subscription` are required.
 - `currency` defaults to `USD`. Supported order currencies: `USD`, `EUR`, `KRW`, `GBP`, `SGD`, `JPY`, `AUD`, `HKD`.
 - Use whole-number first and recurring amounts for zero-decimal currencies `JPY` and `KRW`.
-- Public subscription docs currently describe `pay_methods` as `[1]` crypto, `[2]` card, or `[1,2]`, defaulting to merchant config.
+- `pay_methods` can include `[1]` crypto, `[2]` card, and `[3]` Binance Pay; omit it to use the merchant configuration.
+- For a subscription checkout whose current invoice amount is greater than 200 USD, Binance Pay is not offered even if `3` is requested or configured. Exactly 200 USD remains eligible to be shown. Direct Debit authorization has additional amount, billing-cycle, and payer-authorization requirements; use the hosted checkout flow and do not assume that requesting `3` guarantees an authorization.
 
 Subscription fields:
 
