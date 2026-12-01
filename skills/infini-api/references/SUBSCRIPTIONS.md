@@ -41,6 +41,7 @@ Outer order fields:
 - `currency` defaults to `USD`. Supported order currencies: `USD`, `EUR`, `KRW`, `GBP`, `SGD`, `JPY`, `AUD`, `HKD`.
 - Use whole-number first and recurring amounts for zero-decimal currencies `JPY` and `KRW`.
 - Public subscription docs currently describe `pay_methods` as `[1]` crypto, `[2]` card, or `[1,2]`, defaulting to merchant config.
+- Payment-method availability is evaluated by the checkout server. In particular, when Binance Pay is enabled for a subscription, it is not offered for a checkout amount above the USD 200 equivalent Direct Debit limit (non-USD uses the locked exchange rate). Do not treat a configured `pay_methods` value as a guarantee that the payer will see that method; other eligible methods remain available.
 
 Subscription fields:
 
